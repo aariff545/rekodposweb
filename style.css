@@ -107,11 +107,9 @@ nav a:hover {
   color: #ffffff;
   background-color: #2563eb;
   background-image:
-    radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.16), transparent 26%),
-    radial-gradient(circle at 88% 8%, rgba(191, 219, 254, 0.35), transparent 24%),
-    radial-gradient(rgba(255, 255, 255, 0.16) 1.1px, transparent 1.1px),
-    linear-gradient(180deg, #1d4ed8 0%, #2563eb 46%, #3b82f6 100%);
-  background-size: auto, auto, auto, 22px 22px, auto;
+    radial-gradient(circle at 14% 0%, rgba(255, 255, 255, 0.14), transparent 32%),
+    radial-gradient(circle at 90% 18%, rgba(191, 219, 254, 0.22), transparent 28%),
+    linear-gradient(180deg, #1d4ed8 0%, #3b82f6 100%);
 }
 
 .hero::before,
