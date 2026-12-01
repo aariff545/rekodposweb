@@ -9,22 +9,24 @@ html {
 }
 
 body {
-  font-family: Arial, sans-serif;
-  color: #1e293b;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #0f172a;
+  background: #f1f5f9;
 }
 
-/* Header */
+/* Header — white bar, blue action, like the app */
 header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px 40px;
-  background: #1e40af;
-  color: white;
+  padding: 14px 40px;
+  background: #ffffff;
+  color: #0f172a;
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
 .link-logo {
@@ -34,9 +36,9 @@ header {
 
 .logo {
   height: 36px;
-  background: white;
-  padding: 4px 10px;
-  border-radius: 8px;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
 }
 
 nav {
@@ -46,71 +48,109 @@ nav {
 }
 
 nav a {
-  color: white;
+  color: #334155;
   text-decoration: none;
   font-size: 15px;
-  transition: opacity 0.2s ease;
+  font-weight: 600;
+  transition: color 0.2s ease;
 }
 
 nav a:hover {
-  opacity: 0.8;
+  color: #2563eb;
+  opacity: 1;
 }
 
 .nav-login {
-  background: rgba(255, 255, 255, 0.14);
-  padding: 7px 14px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  font-weight: bold;
+  background: #2563eb;
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 12px;
+  border: none;
+  font-weight: 700;
 }
 
 .nav-login:hover {
-  background: rgba(255, 255, 255, 0.24);
-  opacity: 1;
+  background: #1d4ed8;
+  color: #ffffff;
 }
 
 .pilih-bahasa {
   display: inline-flex;
-  background: #0f172a;
-  border: 1px solid #334155;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
   border-radius: 12px;
   padding: 4px;
 }
 
 .pilih-bahasa button {
   background: transparent;
-  color: #94a3b8;
+  color: #64748b;
   border: none;
   padding: 6px 14px;
   border-radius: 8px;
   cursor: pointer;
-  font-weight: bold;
+  font-weight: 700;
   font-size: 14px;
 }
 
 .pilih-bahasa button.aktif {
   background: #2563eb;
-  color: white;
+  color: #ffffff;
 }
 
-/* Hero Section */
+/* Hero — app blue, darker under the text, lighter toward the screenshot */
 .hero {
+  position: relative;
+  overflow: hidden;
   text-align: center;
   padding: 88px 20px 80px;
-  background: linear-gradient(180deg, #dbeafe 0%, #eff6ff 100%);
+  color: #ffffff;
+  background-color: #2563eb;
+  background-image:
+    radial-gradient(circle at 14% 0%, rgba(255, 255, 255, 0.14), transparent 32%),
+    radial-gradient(circle at 90% 18%, rgba(191, 219, 254, 0.22), transparent 28%),
+    linear-gradient(180deg, #1d4ed8 0%, #3b82f6 100%);
+}
+
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+.hero::before {
+  width: 320px;
+  height: 320px;
+  top: -110px;
+  left: -80px;
+  border: 42px solid rgba(255, 255, 255, 0.1);
+}
+
+.hero::after {
+  width: 200px;
+  height: 200px;
+  right: 8%;
+  top: 140px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.hero > * {
+  position: relative;
+  z-index: 1;
 }
 
 .hero-badge {
   display: inline-block;
-  background: #ffffff;
-  color: #1e40af;
-  border: 1px solid #bfdbfe;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
   font-size: 13px;
-  font-weight: bold;
+  font-weight: 700;
   padding: 6px 16px;
   border-radius: 999px;
   margin-bottom: 18px;
-  box-shadow: 0 2px 8px rgba(30, 64, 175, 0.08);
 }
 
 .hero h1 {
@@ -118,13 +158,13 @@ nav a:hover {
   line-height: 1.2;
   max-width: 820px;
   margin: 0 auto 16px;
-  color: #0f172a;
+  color: #ffffff;
 }
 
 .hero p {
   font-size: 18px;
-  color: #475569;
-  max-width: 620px;
+  color: rgba(255, 255, 255, 0.94);
+  max-width: 640px;
   margin: 0 auto 30px;
   line-height: 1.6;
 }
@@ -139,14 +179,20 @@ nav a:hover {
 
 .butang {
   display: inline-block;
-  background: #1e40af;
-  color: white;
+  background: #2563eb;
+  color: #ffffff;
   padding: 14px 30px;
-  border-radius: 8px;
+  border-radius: 12px;
   text-decoration: none;
-  font-weight: bold;
-  box-shadow: 0 8px 18px rgba(30, 64, 175, 0.25);
-  transition: transform 0.2s ease, background 0.2s ease;
+  font-weight: 700;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero .butang {
+  background: #ffffff;
+  color: #1d4ed8;
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.16);
 }
 
 .butang:hover {
@@ -154,20 +200,26 @@ nav a:hover {
   transform: translateY(-2px);
 }
 
+.hero .butang:hover {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
 .butang-sekunder {
   display: inline-block;
-  background: #ffffff;
-  color: #1e40af;
-  border: 1px solid #93c5fd;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.55);
   padding: 13px 26px;
-  border-radius: 8px;
+  border-radius: 12px;
   text-decoration: none;
-  font-weight: bold;
-  transition: background 0.2s ease;
+  font-weight: 700;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .butang-sekunder:hover {
-  background: #eff6ff;
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
 }
 
 .gambar-hero {
@@ -176,11 +228,13 @@ nav a:hover {
   width: 100%;
   margin: 48px auto 0;
   border-radius: 16px;
-  border: 1px solid #cbd5e1;
-  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 0 0 8px rgba(255, 255, 255, 0.08),
+    0 24px 50px rgba(15, 23, 42, 0.22);
 }
 
-/* Header Seksyen Umum */
+/* Section headings */
 .seksyen-header {
   max-width: 660px;
   margin: 0 auto 48px;
@@ -189,15 +243,15 @@ nav a:hover {
 
 .label-seksyen {
   display: inline-block;
-  background: #eff6ff;
-  color: #1e40af;
+  background: transparent;
+  color: #2563eb;
   font-size: 13px;
-  font-weight: bold;
-  letter-spacing: 0.04em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 6px 14px;
-  border-radius: 999px;
-  border: 1px solid #bfdbfe;
+  padding: 0;
+  border: none;
+  border-radius: 0;
   margin-bottom: 12px;
 }
 
@@ -221,79 +275,91 @@ nav a:hover {
   margin: 0 auto;
 }
 
-/* 1. Bahagian 3 Langkah Cara Mula */
+/* Steps */
 .langkah-seksyen {
   padding: 88px 32px;
   background: #f8fafc;
   border-bottom: 1px solid #e2e8f0;
 }
 
-.kad-langkah {
+.kad-langkah,
+.kotak,
+.kad-bisnes {
+  position: relative;
   background: #ffffff;
   border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 28px 24px;
+  border-radius: 16px;
   text-align: left;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.kad-langkah {
+  padding: 28px 24px;
+}
+
+.kotak,
+.kad-bisnes {
+  padding: 26px;
+}
+
+.kad-langkah:hover,
+.kotak:hover,
+.kad-bisnes:hover {
+  transform: translateY(-3px);
+  border-color: #bfdbfe;
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.08);
 }
 
 .nombor-langkah {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: 999px;
-  background: #1e40af;
+  background: #2563eb;
   color: #ffffff;
-  font-weight: bold;
+  font-weight: 700;
   font-size: 16px;
   margin-bottom: 16px;
 }
 
-.kad-langkah h3 {
+.kad-langkah h3,
+.kad-bisnes h3,
+.kotak h3 {
   color: #0f172a;
   font-size: 19px;
   margin-bottom: 10px;
 }
 
-.kad-langkah p {
+.kad-langkah p,
+.kad-bisnes p,
+.kotak p {
   color: #475569;
   line-height: 1.6;
 }
 
-/* Bahagian Ciri-ciri */
+/* Features */
 .ciri {
   padding: 90px 32px;
-  background: #ffffff;
+  background: linear-gradient(180deg, #eef4ff 0%, #f8fafc 100%);
 }
 
-.kotak {
-  background: #ffffff;
-  border: 1px solid #dbeafe;
-  border-radius: 14px;
-  padding: 26px;
-  text-align: left;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-}
-
-.kotak:hover {
-  transform: translateY(-4px);
-  border-color: #93c5fd;
-  box-shadow: 0 14px 28px rgba(30, 64, 175, 0.08);
+.ikon,
+.ikon-kecil {
+  border-radius: 12px;
+  background: #eff6ff;
+  color: #2563eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .ikon {
   width: 46px;
   height: 46px;
-  border-radius: 12px;
-  background: #eff6ff;
-  color: #1e40af;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   margin-bottom: 18px;
-  transition: background 0.2s ease, color 0.2s ease;
 }
 
 .ikon svg {
@@ -302,63 +368,27 @@ nav a:hover {
 }
 
 .kotak:hover .ikon {
-  background: #1e40af;
-  color: #ffffff;
+  background: #dbeafe;
 }
 
-.kotak h3 {
-  color: #1e40af;
-  font-size: 19px;
-  margin-bottom: 10px;
-}
-
-.kotak p {
-  color: #475569;
-  line-height: 1.6;
-}
-
-/* Bahagian Jenis Bisnes */
+/* Use cases */
 .bisnes-seksyen {
   padding: 90px 32px;
-  background: #f8fafc;
+  background: #f1f5f9;
   border-top: 1px solid #e2e8f0;
   border-bottom: 1px solid #e2e8f0;
-}
-
-.kad-bisnes {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 26px;
-  text-align: left;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.kad-bisnes:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.06);
-}
-
-.kad-bisnes h3 {
-  color: #0f172a;
-  font-size: 19px;
-  margin-bottom: 10px;
-}
-
-.kad-bisnes p {
-  color: #475569;
-  line-height: 1.6;
 }
 
 .kotak-perkakasan {
   max-width: 720px;
   margin: 32px auto 0;
   background: #ffffff;
-  border: 1px solid #bfdbfe;
+  border: 1px solid #e2e8f0;
   border-radius: 16px;
   padding: 28px 32px;
   display: flex;
   justify-content: center;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
 .item-perkakasan {
@@ -373,11 +403,6 @@ nav a:hover {
   height: 42px;
   min-width: 42px;
   border-radius: 10px;
-  background: #eff6ff;
-  color: #1e40af;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .ikon-kecil svg {
@@ -386,7 +411,7 @@ nav a:hover {
 }
 
 .item-perkakasan h4 {
-  color: #1e40af;
+  color: #0f172a;
   font-size: 17px;
   margin-bottom: 6px;
 }
@@ -397,11 +422,11 @@ nav a:hover {
   line-height: 1.6;
 }
 
-/* Bahagian Harga */
+/* Pricing — light blue field, white card, blue button like Bayar */
 .harga {
   padding: 86px 20px;
   text-align: center;
-  background: #eff6ff;
+  background: linear-gradient(180deg, #dbeafe 0%, #eff6ff 100%);
 }
 
 .harga h2 {
@@ -411,20 +436,20 @@ nav a:hover {
 }
 
 .kad-harga {
-  background: white;
+  background: #ffffff;
   max-width: 400px;
   margin: 0 auto;
   padding: 40px 32px;
-  border-radius: 18px;
-  border: 2px solid #1e40af;
-  box-shadow: 0 16px 35px rgba(30, 64, 175, 0.1);
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 16px 40px rgba(37, 99, 235, 0.1);
 }
 
 .percuma {
   display: inline-block;
-  background: #dcfce7;
-  color: #15803d;
-  font-weight: bold;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-weight: 700;
   font-size: 13px;
   padding: 5px 14px;
   border-radius: 999px;
@@ -433,14 +458,14 @@ nav a:hover {
 
 .nilai {
   font-size: 50px;
-  font-weight: bold;
-  color: #1e40af;
+  font-weight: 700;
+  color: #2563eb;
   margin-bottom: 22px;
 }
 
 .nilai span {
   font-size: 18px;
-  font-weight: normal;
+  font-weight: 500;
   color: #64748b;
 }
 
@@ -453,13 +478,13 @@ nav a:hover {
 .kad-harga li {
   padding: 10px 0;
   border-bottom: 1px solid #e2e8f0;
-  color: #334155;
+  color: #1e293b;
 }
 
 .kad-harga li::before {
   content: "✓ ";
-  color: #16a34a;
-  font-weight: bold;
+  color: #2563eb;
+  font-weight: 700;
 }
 
 .kad-harga li:last-child {
@@ -480,14 +505,17 @@ nav a:hover {
 
 /* Footer */
 footer {
-  background: #1e3a8a;
-  color: white;
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
   text-align: center;
   padding: 44px 20px;
 }
 
 footer .logo {
   margin: 0 auto;
+  background: #ffffff;
+  padding: 4px 10px;
+  border-radius: 8px;
 }
 
 footer p {
@@ -495,19 +523,19 @@ footer p {
 }
 
 footer a {
-  color: #93c5fd;
+  color: #dbeafe;
 }
 
 .hakcipta {
   font-size: 14px;
-  color: #cbd5e1;
+  color: rgba(255, 255, 255, 0.82);
 }
 
-/* Responsive */
-/* Seksyen Video */
+/* Video */
 .video-seksyen {
   padding: 88px 32px;
   text-align: center;
+  background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
 }
 
 .video-rekodpos {
@@ -516,9 +544,11 @@ footer a {
   max-width: 360px;
   margin: 0 auto;
   border-radius: 16px;
-  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.14);
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 16px 40px rgba(37, 99, 235, 0.14);
 }
 
+/* Responsive */
 @media (max-width: 960px) {
   .grid-3 {
     grid-template-columns: repeat(2, 1fr);
@@ -553,11 +583,43 @@ footer a {
   }
 
   .hero {
-    padding: 56px 20px;
+    padding: 56px 20px 64px;
+  }
+
+  .hero::before {
+    width: 180px;
+    height: 180px;
+    border-width: 26px;
+  }
+
+  .hero::after {
+    width: 110px;
+    height: 110px;
+    right: -16px;
+    top: 88px;
   }
 
   .hero h1 {
     font-size: 30px;
+  }
+
+  .gambar-hero {
+    margin-top: 32px;
+    box-shadow:
+      0 0 0 4px rgba(255, 255, 255, 0.1),
+      0 14px 30px rgba(15, 23, 42, 0.2);
+  }
+
+  .seksyen-header h2,
+  .harga h2 {
+    font-size: 28px;
+  }
+
+  .langkah-seksyen,
+  .ciri,
+  .bisnes-seksyen,
+  .video-seksyen {
+    padding: 64px 20px;
   }
 
   .grid-3 {
