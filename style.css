@@ -221,6 +221,13 @@ nav a:hover {
   margin: 0 auto;
 }
 
+/* Tenth feature card sits alone; keep it in the middle column. */
+@media (min-width: 961px) {
+  .ciri .grid-3 > .kotak:last-child:nth-child(3n + 1) {
+    grid-column: 2;
+  }
+}
+
 /* 1. Bahagian 3 Langkah Cara Mula */
 .langkah-seksyen {
   padding: 88px 32px;
@@ -317,7 +324,7 @@ nav a:hover {
   line-height: 1.6;
 }
 
-/* 2 & 3. Bahagian Jenis Bisnes & Perkakasan */
+/* Bahagian Jenis Bisnes */
 .bisnes-seksyen {
   padding: 90px 32px;
   background: #f8fafc;
@@ -351,15 +358,14 @@ nav a:hover {
 }
 
 .kotak-perkakasan {
-  max-width: 1120px;
+  max-width: 720px;
   margin: 32px auto 0;
   background: #ffffff;
   border: 1px solid #bfdbfe;
   border-radius: 16px;
   padding: 28px 32px;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 28px;
+  display: flex;
+  justify-content: center;
 }
 
 .item-perkakasan {
@@ -523,10 +529,6 @@ footer a {
 @media (max-width: 960px) {
   .grid-3 {
     grid-template-columns: repeat(2, 1fr);
-  }
-
-  .kotak-perkakasan {
-    grid-template-columns: 1fr;
   }
 }
 
